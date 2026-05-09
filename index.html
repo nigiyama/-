@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6年生チャレンジすごろく</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>6年生チャレンジすごろく</h1>
+      <p>正解してゴールをめざそう！</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-section" aria-label="すごろくボード">
+        <div id="board" class="board" role="img" aria-label="全10マスのすごろくコース"></div>
+        <div class="status-row">
+          <p>いまのマス: <strong id="positionText">1 / 10</strong></p>
+          <p id="message" aria-live="polite">問題にチャレンジしよう！</p>
+        </div>
+      </section>
+
+      <section class="quiz-section" aria-label="問題エリア">
+        <h2>問題</h2>
+        <p id="questionText"></p>
+
+        <form id="quizForm" autocomplete="off">
+          <div id="choices" class="choices"></div>
+          <button type="submit">こたえる</button>
+        </form>
+
+        <div class="hint-box" aria-live="polite">
+          <h3>ヒント</h3>
+          <p id="hintText">まだヒントはありません。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>このアプリは結果を送信・保存しません。</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

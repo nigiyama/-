@@ -1,0 +1,131 @@
+:root {
+  --bg: #f0f8ff;
+  --card: #ffffff;
+  --primary: #1e88e5;
+  --ok: #2e7d32;
+  --ng: #c62828;
+  --text: #222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header,
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  padding: 0 1rem 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.board-section,
+.quiz-section {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.cell {
+  min-height: 72px;
+  border: 2px solid #90caf9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #e3f2fd;
+  font-weight: 700;
+}
+
+.character {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffb300;
+  border: 2px solid #ef6c00;
+  position: absolute;
+  bottom: 6px;
+}
+
+.character.move {
+  animation: movePop 0.4s ease;
+}
+
+.character.jump {
+  animation: jump 0.45s ease;
+}
+
+@keyframes movePop {
+  0% { transform: translateX(-12px) scale(0.9); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.status-row {
+  margin-top: 0.8rem;
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #b0bec5;
+  border-radius: 8px;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.hint-box {
+  margin-top: 1rem;
+  border-left: 6px solid #ffca28;
+  background: #fff8e1;
+  padding: 0.6rem;
+}
+
+.message-ok { color: var(--ok); }
+.message-ng { color: var(--ng); }
